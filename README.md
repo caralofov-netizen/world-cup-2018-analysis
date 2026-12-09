@@ -1,89 +1,97 @@
-# ⚽ 2018 FIFA World Cup — Event Data Analysis
+<div dir="rtl">
 
-An interactive **command-line analytics tool** for the 2018 FIFA World Cup event data. Explore tournament-wide trends, dig into a single team's tactics, or break down any match with pass maps, shot maps and passing networks drawn on a real pitch with [`mplsoccer`](https://mplsoccer.readthedocs.io/).
+# ⚽ تحلیل داده‌های رویدادی جام جهانی ۲۰۱۸
 
-> Full visual report: [`docs/DocScanner_Report.pdf`](docs/DocScanner_Report.pdf)
+یک **ابزار تحلیلی خط فرمان (CLI)** و تعاملی برای داده‌های رویدادی جام جهانی ۲۰۱۸ فیفا. با این ابزار می‌توانید روندهای کل تورنمنت را بررسی کنید، تاکتیک‌های یک تیم را تحلیل کنید یا هر مسابقه را با نقشه‌ی پاس، نقشه‌ی شوت و شبکه‌ی پاس‌کاری روی زمین فوتبال واقعی (با کتابخانه‌ی [`mplsoccer`](https://mplsoccer.readthedocs.io/)) ببینید.
 
----
-
-## ✨ Features
-
-### 1 · General matches analysis
-- **Goal distribution** in 15-minute intervals (incl. stoppage & extra time)
-- **Stoppage-time activity** — events in first- and second-half added time
-- **Cards time series** — when in a match cards are shown
-
-### 2 · Team analysis
-- **Tactical shift** — the team's average position per 15-minute window, plotted as a path on the pitch
-- **Shot statistics** — pie chart of shot outcomes (goal, saved, blocked, off target, …)
-
-### 3 · Specific match analysis
-- **Top 10 passing pairs** (passer → receiver)
-- **Pass map** with arrows for every completed pass
-- **Pass height distribution** (ground / low / high)
-- **Substitutions** — who came off, who came on, and when
-- **Shot map** — goals vs. non-goals by location
-
-The tool is fully menu-driven, validates every input, matches team names case-insensitively and parses event details safely (dicts or stringified dicts).
+> گزارش تصویری کامل: [`docs/DocScanner_Report.pdf`](docs/DocScanner_Report.pdf)
 
 ---
 
-## 🖼️ Sample Outputs
+## ✨ قابلیت‌ها
+
+### ۱ · تحلیل کلی مسابقات
+- **توزیع گل‌ها** در بازه‌های ۱۵ دقیقه‌ای (شامل وقت‌های اضافه و تمدیدی)
+- **رویدادهای وقت تلف‌شده** در نیمه‌ی اول و دوم
+- **سری زمانی کارت‌ها** — اینکه کارت‌ها بیشتر در چه دقایقی داده می‌شوند
+
+### ۲ · تحلیل تیمی
+- **تغییرات تاکتیکی** — میانگین موقعیت تیم در هر بازه‌ی ۱۵ دقیقه‌ای، به‌صورت مسیر روی زمین
+- **آمار شوت‌ها** — نمودار دایره‌ای نتیجه‌ی شوت‌ها (گل، مهارشده، بلاک‌شده، خارج از چارچوب و …)
+
+### ۳ · تحلیل یک مسابقه‌ی خاص
+- **۱۰ زوج برتر پاس‌دهنده** (پاس‌دهنده ← دریافت‌کننده)
+- **نقشه‌ی پاس** با فلش برای هر پاس
+- **توزیع ارتفاع پاس‌ها** (زمینی / کوتاه / بلند)
+- **تعویض‌ها** — چه کسی، چه زمانی بیرون رفت و چه کسی وارد شد
+- **نقشه‌ی شوت** — تفکیک شوت‌های منجر به گل و بقیه بر اساس محل
+
+این ابزار کاملاً منومحور است، همه‌ی ورودی‌ها را اعتبارسنجی می‌کند، نام تیم‌ها را بدون حساسیت به حروف بزرگ و کوچک تطبیق می‌دهد و جزئیات رویدادها را (چه دیکشنری و چه رشته) به‌صورت امن پردازش می‌کند.
+
+---
+
+## 🖼️ نمونه خروجی‌ها
 
 <p align="center">
-  <img src="docs/images/goals_by_interval.png" width="48%" alt="Goals by 15-minute interval">
-  <img src="docs/images/shot_map_xg_iran_spain.png" width="40%" alt="Shot map with xG — Iran vs Spain">
+  <img src="docs/images/goals_by_interval.png" width="48%" alt="توزیع گل‌ها در بازه‌های ۱۵ دقیقه‌ای">
+  <img src="docs/images/shot_map_xg_iran_spain.png" width="40%" alt="نقشه‌ی شوت با xG — ایران و اسپانیا">
 </p>
 
 <details>
-<summary><b>More visuals</b></summary>
+<summary><b>تصاویر بیشتر</b></summary>
 
 | | |
 |---|---|
-| ![Shot outcomes](docs/images/shot_outcomes_iran_spain.png) | ![Duels](docs/images/duel_comparison_iran_spain.png) |
-| Shot outcomes — Iran vs Spain | Fouls, dribbles & turnovers — Iran vs Spain |
-| ![Referees](docs/images/referee_stoppage_time.png) | ![Cards](docs/images/cards_time_series.png) |
-| Stoppage time added per referee | Cards over the tournament |
-| ![Passing](docs/images/passing_analysis.png) | ![Continents](docs/images/goals_by_continent.png) |
-| Top passing pairs, pass map & pass height | Goals by continent and play pattern |
-| ![Formations](docs/images/formation_changes_belgium.png) | ![Asian teams](docs/images/asian_teams_passing.png) |
-| Belgium's in-match formation changes | Passing profile of the Asian teams |
+| ![](docs/images/shot_outcomes_iran_spain.png) | ![](docs/images/duel_comparison_iran_spain.png) |
+| نتیجه‌ی شوت‌ها — ایران و اسپانیا | خطاها، دریبل‌ها و توپ‌لوهای ایران و اسپانیا |
+| ![](docs/images/referee_stoppage_time.png) | ![](docs/images/cards_time_series.png) |
+| وقت اضافه‌ی گرفته‌شده توسط هر داور | کارت‌ها در طول تورنمنت |
+| ![](docs/images/passing_analysis.png) | ![](docs/images/goals_by_continent.png) |
+| زوج‌های برتر پاس، نقشه‌ی پاس و ارتفاع پاس | گل‌ها به تفکیک قاره و الگوی بازی |
+| ![](docs/images/formation_changes_belgium.png) | ![](docs/images/asian_teams_passing.png) |
+| تغییر آرایش بلژیک در طول مسابقات | الگوی پاس‌کاری تیم‌های آسیایی |
 
 </details>
 
 ---
 
-## 🗂️ Project Structure
+## 🗂️ ساختار پروژه
+
+</div>
 
 ```
 .
-├── p5_4011244938.py            # CLI application
+├── p5_4011244938.py            # برنامه‌ی خط فرمان
 ├── requirements.txt
 └── docs/
-    ├── DocScanner_Report.pdf   # Visual analysis report
-    └── images/                 # Charts used in this README
+    ├── DocScanner_Report.pdf   # گزارش تصویری تحلیل‌ها
+    └── images/                 # نمودارهای استفاده‌شده در این README
 ```
 
+<div dir="rtl">
+
 ---
 
-## 📦 Data
+## 📦 داده‌ها
 
-The script expects two pickled pandas DataFrames in the working directory:
+برنامه به دو فایل pickle از DataFrameهای pandas در کنار اسکریپت نیاز دارد:
 
-| File | Content |
+| فایل | محتوا |
 |---|---|
-| `2018_FIFA_WORLD_CUP_EVENTS.pkl` | One row per event: `team`, `event_name`, `event_time`, `event_details`, match id, … |
-| `2018_FIFA_WORLD_CUP_MATCHES.pkl` | One row per match, with its match id |
+| `2018_FIFA_WORLD_CUP_EVENTS.pkl` | هر سطر یک رویداد: `team`، `event_name`، `event_time`، `event_details`، شناسه‌ی مسابقه و … |
+| `2018_FIFA_WORLD_CUP_MATCHES.pkl` | هر سطر یک مسابقه به همراه شناسه‌ی آن |
 
-Coordinates follow the **StatsBomb** pitch system (120 × 80). The data files are not included in this repository because of their size — place them next to the script before running.
+مختصات بر اساس سیستم زمین **StatsBomb** (۱۲۰ × ۸۰) است. فایل‌های داده به‌دلیل حجم زیاد در این مخزن قرار نگرفته‌اند؛ قبل از اجرا آن‌ها را کنار اسکریپت قرار دهید.
 
 ---
 
-## 🚀 Getting Started
+## 🚀 نحوه‌ی اجرا
+
+</div>
 
 ```bash
-git clone <this-repo-url>
-cd <repo-folder>
+git clone https://github.com/caralofov-netizen/world-cup-2018-analysis.git
+cd world-cup-2018-analysis
 pip install -r requirements.txt
 python p5_4011244938.py
 ```
@@ -99,17 +107,21 @@ python p5_4011244938.py
 Choose an option (1-4):
 ```
 
+<div dir="rtl">
+
 ---
 
-## 🛠️ Tech Stack
+## 🛠️ تکنولوژی‌ها
 
 Python · pandas · NumPy · Matplotlib · mplsoccer
 
 ---
 
-## 🔭 Ideas for Extension
+## 🔭 ایده‌هایی برای توسعه
 
-- Expected-goals (xG) shot maps for any match
-- Export charts to files instead of only displaying them
-- Player-level dashboards (heatmaps, progressive passes)
-- A web UI (Streamlit) on top of the same functions
+- نقشه‌ی شوت بر اساس گل مورد انتظار (xG) برای هر مسابقه
+- ذخیره‌ی نمودارها در فایل به‌جای فقط نمایش
+- داشبورد در سطح بازیکن (هیت‌مپ، پاس‌های رو به جلو)
+- رابط کاربری وب (Streamlit) بر پایه‌ی همین توابع
+
+</div>
